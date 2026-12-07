@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'quv Platformasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#2563eb;--blue-dark:#1d4ed8;--blue-light:#eff6ff;
+  --green:#16a34a;--red:#dc2626;--yellow:#d97706;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-400:#9ca3af;--gray-600:#4b5563;--gray-800:#1f2937;
+  --radius:14px;--shadow:0 2px 12px rgba(0,0,0,.09);
+}
+body{font-family:'Nunito',sans-serif;background:#f0f5ff;color:var(--gray-800);min-height:100vh}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(37,99,235,.35)}
+.hdr h1{font-size:17px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back-btn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:8px 14px;border-radius:40px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.back-btn:hover{background:rgba(255,255,255,.28)}
+
+/* ── CONTAINER ── */
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+
+/* ── CARD ── */
+.card{background:#fff;border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+
+/* ── HERO BANNER ── */
+.hero{background:linear-gradient(135deg,#1e40af,#4f46e5);border-radius:20px;padding:28px 24px;color:#fff;margin-bottom:20px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:'';position:absolute;bottom:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero h2{font-size:22px;font-weight:900;margin-bottom:6px}
+.hero p{font-size:13px;opacity:.85}
+
+/* ── ADMIN CARD ── */
+.admin-card{display:flex;align-items:center;gap:14px;cursor:pointer;transition:.18s;border:1.5px solid var(--gray-200)}
+.admin-card:hover{border-color:#93c5fd;transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.12)}
+.avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0}
+.admin-info{flex:1;min-width:0}
+.admin-info h3{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-info p{font-size:12px;color:var(--gray-400);margin-top:2px}
+.badges{display:flex;gap:6px;flex-shrink:0}
+.badge{padding:4px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.b-blue{background:#dbeafe;color:#1d4ed8}
+.b-green{background:#dcfce7;color:#15803d}
+
+/* ── TABS ── */
+.tabs{display:flex;background:var(--gray-100);border-radius:12px;padding:4px;margin-bottom:18px;gap:2px}
+.tab-btn{flex:1;padding:9px 6px;border:none;background:transparent;border-radius:9px;font-size:13px;font-weight:700;color:var(--gray-400);cursor:pointer;transition:.15s;font-family:'Nunito',sans-serif}
+.tab-btn.active{background:#fff;color:var(--blue);box-shadow:0 1px 6px rgba(0,0,0,.1)}
+
+/* ── SECTION TITLE ── */
+.sec-title{font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ── FILE ITEM ── */
+.file-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--gray-100);cursor:pointer}
+.file-item:last-child{border:none}
+.file-item:hover .file-icon{transform:scale(1.1)}
+.file-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;transition:.15s}
+.file-icon.pdf{background:#fee2e2}
+.file-icon.doc{background:#dbeafe}
+.file-icon.xls{background:#dcfce7}
+.file-icon.other{background:#f3f4f6}
+.file-meta{flex:1;min-width:0}
+.file-meta h4{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta p{font-size:11px;color:var(--gray-400);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrow{color:var(--gray-400);font-size:18px}
+
+/* ── TEST ITEM ── */
+.test-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--gray-50);border-radius:12px;margin-bottom:8px;cursor:pointer;border:1.5px solid var(--gray-200);transition:.15s}
+.test-item:hover{background:var(--blue-light);border-color:#93c5fd}
+.test-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.test-meta{flex:1}
+.test-meta h4{font-size:13px;font-weight:800}
+.test-meta p{font-size:11px;color:var(--gray-400);margin-top:2px}
+
+/* ── FORM ── */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:800;color:var(--gray-600);margin-bottom:6px}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:15px;outline:none;font-family:'Nunito',sans-serif}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+
+/* ── BUTTONS ── */
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:.15s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3)}
+.btn-success{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+.btn-gray{background:var(--gray-100);color:var(--gray-800)}
+
+/* ── TEST PAGE ── */
+.test-hdr{background:linear-gradient(135deg,#1e40af,#4f46e5);color:#fff;padding:16px 20px}
+.test-meta-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.test-title-hdr{flex:1;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer-chip{background:rgba(255,255,255,.2);padding:5px 12px;border-radius:30px;font-size:13px;font-weight:800}
+.score-row{display:flex;gap:10px}
+.score-box{flex:1;background:rgba(255,255,255,.15);border-radius:10px;padding:8px;text-align:center}
+.score-box strong{display:block;font-size:22px;font-weight:900}
+.score-box span{font-size:11px;opacity:.8}
+.progress-bar{height:5px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:10px}
+.progress-fill{height:100%;background:#fff;border-radius:3px;transition:width .4s}
+
+/* ── QUESTION ── */
+.q-header{background:linear-gradient(135deg,#eff6ff,#e0e7ff);border-radius:12px;padding:18px;margin-bottom:16px;border-left:4px solid var(--blue)}
+.q-num{font-size:12px;color:var(--blue);font-weight:800;margin-bottom:6px}
+.q-text{font-size:16px;font-weight:700;line-height:1.55}
+.opt-btn{display:block;width:100%;text-align:left;padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:12px;margin-bottom:9px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;font-family:'Nunito',sans-serif}
+.opt-btn:hover:not(.disabled){border-color:var(--blue);background:var(--blue-light)}
+.opt-btn.correct{border-color:var(--green);background:#f0fdf4;color:#166534}
+.opt-btn.wrong{border-color:var(--red);background:#fef2f2;color:#991b1b}
+.opt-btn.disabled{pointer-events:none}
+.opt-letter{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:var(--gray-100);font-size:12px;font-weight:800;margin-right:10px;flex-shrink:0}
+.opt-btn.correct .opt-letter{background:#bbf7d0;color:#166534}
+.opt-btn.wrong .opt-letter{background:#fecaca;color:#991b1b}
+
+/* ── RESULT ── */
+.result-ring{width:140px;height:140px;border-radius:50%;margin:20px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.rg-5{background:linear-gradient(135deg,#16a34a,#15803d)}
+.rg-4{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.rg-3{background:linear-gradient(135deg,#d97706,#b45309)}
+.rg-2{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+.result-ring .rg-grade{font-size:42px;font-weight:900;color:#fff}
+.result-ring .rg-txt{font-size:12px;color:rgba(255,255,255,.85);font-weight:700}
+.result-pct{font-size:30px;font-weight:900;color:#1e3a8a;text-align:center;margin:8px 0}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--gray-50);border-radius:10px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:22px;font-weight:900}
+.stat span{font-size:11px;color:var(--gray-400)}
+.stat.s-ok strong{color:var(--green)}
+.stat.s-bad strong{color:var(--red)}
+
+/* ── LEADERBOARD ── */
+.lb-item{display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;margin-bottom:7px;background:var(--gray-50);border:1px solid var(--gray-100)}
+.lb-item.r1{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a}
+.lb-item.r2{background:linear-gradient(135deg,#f8fafc,#f1f5f9);border-color:#cbd5e1}
+.lb-item.r3{background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fed7aa}
+.lb-medal{width:34px;height:34px;border-radius:50%;background:var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0}
+.lb-name{flex:1;font-size:13px;font-weight:700}
+.lb-score{font-size:12px;color:var(--gray-400)}
+.lb-pct{font-size:15px;font-weight:900;color:var(--blue)}
+
+/* ── TYPING ── */
+.typing-display{font-size:17px;line-height:2;padding:18px;background:var(--gray-50);border-radius:12px;margin-bottom:14px;letter-spacing:.3px;word-break:break-all}
+.typing-display .tc{transition:none}
+.tc.t-ok{color:var(--green)}
+.tc.t-bad{color:var(--red);background:#fee2e2;border-radius:3px}
+.tc.t-cur{background:#bfdbfe;border-radius:3px}
+.typing-timer-big{font-size:32px;font-weight:900;color:var(--blue);text-align:center;padding:12px;background:var(--blue-light);border-radius:10px;margin-bottom:12px}
+
+/* ── LOADING / EMPTY ── */
+.loading{text-align:center;padding:40px 20px;color:var(--gray-400)}
+.spinner{width:36px;height:36px;border:3px solid var(--gray-200);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:36px 20px;color:var(--gray-400)}
+.empty-icon{font-size:44px;margin-bottom:12px}
+
+/* ── COLORS ── */
+.color-0{background:linear-gradient(135deg,#2563eb,#4f46e5)}
+.color-1{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.color-2{background:linear-gradient(135deg,#0891b2,#06b6d4)}
+.color-3{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.color-4{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.color-5{background:linear-gradient(135deg,#dc2626,#ef4444)}
+.color-6{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.color-7{background:linear-gradient(135deg,#9333ea,#c026d3)}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE: HOME ===== -->
+<div id="page-home" class="page active">
+  <div class="hdr"><h1>📚 O'quv Platformasi</h1></div>
+  <div class="wrap">
+    <div class="hero">
+      <h2>Xush kelibsiz! 👋</h2>
+      <p>Darsliklar va testlar uchun adminni tanlang</p>
+    </div>
+    <div id="admin-list"><div class="loading"><div class="spinner"></div><p>Yuklanmoqda...</p></div></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ADMIN ===== -->
+<div id="page-admin" class="page">
+  <div class="hdr">
+    <button class="back-btn" onclick="goHome()">← Orqaga</button>
+    <h1 id="admin-title">Admin</h1>
+  </div>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab-btn active" id="tb-files" onclick="switchTab('files')">📂 Fayllar</button>
+      <button class="tab-btn" id="tb-tests" onclick="switchTab('tests')">📝 Testlar</button>
+      <button class="tab-btn" id="tb-typing" onclick="switchTab('typing')">⌨️ Yozish</button>
+    </div>
+    <div id="tc-files"><div class="loading"><div class="spinner"></div></div></div>
+    <div id="tc-tests" style="display:none"></div>
+    <div id="tc-typing" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: STUDENT INFO ===== -->
+<div id="page-info" class="page">
+  <div class="hdr">
+    <button class="back-btn" onclick="showPage('admin')">← Orqaga</button>
+    <h1>Test ma'lumotlari</h1>
+  </div>
+  <div class="wrap">
+    <div class="card" style="text-align:center;padding-bottom:28px">
+      <div style="font-size:36px;margin-bottom:8px">📝</div>
+      <div style="font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:4px" id="info-test-name">Test</div>
+      <div style="font-size:13px;color:var(--gray-400);margin-bottom:20px" id="info-q-count">Savollar soni yuklanmoqda...</div>
+      <div class="form-group" style="text-align:left">
+        <label>📛 Ism va Familiya</label>
+        <input type="text" id="inp-name" placeholder="Masalan: Ali Karimov">
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label>🏫 Guruh raqami</label>
+        <input type="text" id="inp-group" placeholder="Masalan: 1 yoki IT-22">
+      </div>
+      <button class="btn btn-primary" onclick="startTestFlow()">Testni boshlash →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: TEST ===== -->
+<div id="page-test" class="page">
+  <div class="test-hdr">
+    <div class="test-meta-row">
+      <div class="test-title-hdr" id="test-title-hdr">Test</div>
+      <div class="timer-chip" id="test-timer">00:00</div>
+    </div>
+    <div class="score-row">
+      <div class="score-box"><strong id="live-ok">0</strong><span>✅ To'g'ri</span></div>
+      <div class="score-box"><strong id="live-err">0</strong><span>❌ Xato</span></div>
+      <div class="score-box"><strong id="live-left">0</strong><span>📋 Qoldi</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="test-progress"></div></div>
+  </div>
+  <div class="wrap" style="padding-top:16px">
+    <div id="test-body"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: RESULT ===== -->
+<div id="page-result" class="page">
+  <div class="hdr">
+    <button class="back-btn" onclick="goHome()">🏠 Bosh sahifa</button>
+    <h1>Test natijasi</h1>
+  </div>
+  <div class="wrap">
+    <div class="card" style="text-align:center">
+      <div id="result-body"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+        <button class="btn btn-primary" onclick="showLeaderboard()">🏆 Sinf reytingini ko'rish</button>
+        <button class="btn btn-gray" onclick="goHome()">Bosh sahifaga qaytish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: LEADERBOARD ===== -->
+<div id="page-lb" class="page">
+  <div class="hdr">
+    <button class="back-btn" onclick="showPage('result')">← Orqaga</button>
+    <h1>🏆 Sinf reytingi</h1>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="sec-title" id="lb-subtitle">Natijalar</div>
+      <div id="lb-body"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+    <button class="btn btn-gray" onclick="showPage('result')">← Orqaga</button>
+  </div>
+</div>
+
+<script>
+const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbzYO3FYtl6WZUzOmVB58kO0r5x4LWIhgwmvk4mTFPTP9ACxNP1gKMnhqTH21-7_-P1jLw/exec';
+const RPC_ALLOWED_METHODS = new Set([
+  'getAdminList', 'getFilesByAdmin', 'getTestNamesByAdmin',
+  'getTestQuestionCount', 'getTestByAdminAndName', 'startTest',
+  'updateTestProgress', 'finishTest', 'saveTestResult',
+  'getClassResults', 'getCurrentTrainingText', 'saveTypingResult',
+  'getTypingLeaderboard'
+]);
+let rpcSequence = 0;
+
+function sendRpc(call) {
+  const callbackName = '__gas_callback_' + call.id;
+  const script = document.createElement('script');
+  const url = new URL(APPS_SCRIPT_API_URL);
+  const cleanup = () => {
+    clearTimeout(call.timeout);
+    delete window[callbackName];
+    script.remove();
+  };
+
+  url.searchParams.set('api', '1');
+  url.searchParams.set('method', call.method);
+  url.searchParams.set('args', JSON.stringify(call.args));
+  url.searchParams.set('callback', callbackName);
+  url.searchParams.set('_', String(Date.now()));
+
+  window[callbackName] = result => {
+    cleanup();
+    if (call.success) call.success(result, call.userObject);
+  };
+
+  script.onerror = () => {
+    cleanup();
+    if (call.failure) call.failure({ message: 'Apps Script serveriga ulanib bo‘lmadi.' }, call.userObject);
+  };
+
+  call.timeout = setTimeout(() => {
+    cleanup();
+    if (call.failure) call.failure({ message: 'Server javobi kechikdi.' }, call.userObject);
+  }, 20000);
+
+  script.src = url.toString();
+  document.head.appendChild(script);
+}
+
+function makeScriptRunner(success, failure, userObject) {
+  return new Proxy({}, {
+    get(_target, property) {
+      if (property === 'withSuccessHandler') return handler => makeScriptRunner(handler, failure, userObject);
+      if (property === 'withFailureHandler') return handler => makeScriptRunner(success, handler, userObject);
+      if (property === 'withUserObject') return value => makeScriptRunner(success, failure, value);
+      if (typeof property !== 'string' || !RPC_ALLOWED_METHODS.has(property)) return undefined;
+
+      return (...args) => sendRpc({
+        id: ++rpcSequence,
+        method: property,
+        args,
+        success,
+        failure,
+        userObject
+      });
+    }
+  });
+}
+
+window.google = window.google || {};
+window.google.script = window.google.script || {};
+window.google.script.run = makeScriptRunner(null, null, null);
+</script>
+
+<script>
+/* ══════════════════════════════════
+   GLOBAL STATE
+══════════════════════════════════ */
+var S = {
+  admin: null,        // selected admin login
+  testName: null,     // selected test name
+  studentName: '',
+  groupNumber: '',
+  questions: [],
+  qIndex: 0,
+  correct: 0,
+  wrong: 0,
+  timerSec: 0,
+  timerInt: null,
+  answered: false
+};
+
+/* ══════════════════════════════════
+   PAGE ROUTING
+══════════════════════════════════ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  clearInterval(S.timerInt);
+  showPage('home');
+}
+
+/* ══════════════════════════════════
+   HOME — ADMIN LIST
+══════════════════════════════════ */
+var COLORS = ['color-0','color-1','color-2','color-3','color-4','color-5','color-6','color-7'];
+
+function loadAdminList() {
+  var el = document.getElementById('admin-list');
+  el.innerHTML = '<div class="loading"><div class="spinner"></div><p>Adminlar yuklanmoqda...</p></div>';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (!r.success || !r.admins || !r.admins.length) {
+        el.innerHTML = '<div class="empty"><div class="empty-icon">👤</div><p>Adminlar topilmadi</p></div>';
+        return;
+      }
+      var html = '<div class="sec-title">👥 Adminlar ro\'yxati</div>';
+      r.admins.forEach(function(a, i) {
+        var letter = a.login.charAt(0).toUpperCase();
+        var color  = COLORS[i % COLORS.length];
+        html += '<div class="card admin-card" onclick="openAdmin(' + q(a.login) + ')">';
+        html += '<div class="avatar ' + color + '">' + letter + '</div>';
+        html += '<div class="admin-info">';
+        html += '<h3>' + esc(a.login) + '</h3>';
+        html += '<p>' + (a.fileCount || 0) + ' ta fayl' + (a.hasTest ? ' • Test bor' : '') + '</p>';
+        html += '</div>';
+        html += '<div class="badges">';
+        if (a.fileCount > 0) html += '<span class="badge b-blue">📂 ' + a.fileCount + '</span>';
+        if (a.hasTest)       html += '<span class="badge b-green">✅</span>';
+        html += '</div></div>';
+      });
+      el.innerHTML = html;
+    })
+    .withFailureHandler(function(e) {
+      el.innerHTML = '<div class="empty"><p>Xato: ' + esc(e.message||e) + '</p></div>';
+    })
+    .getAdminList();
+}
+
+/* ══════════════════════════════════
+   ADMIN PAGE
+══════════════════════════════════ */
+function openAdmin(login) {
+  S.admin = login;
+  document.getElementById('admin-title').textContent = '👤 ' + login;
+  showPage('admin');
+  switchTab('files');
+  _loadFiles(login);
+  _loadTests(login);
+}
+
+function switchTab(tab) {
+  ['files','tests','typing'].forEach(function(t) {
+    document.getElementById('tc-' + t).style.display  = (t === tab) ? 'block' : 'none';
+    document.getElementById('tb-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab === 'typing') _loadTyping();
+}
+
+/* ── FILES ── */
+function _loadFiles(login) {
+  var el = document.getElementById('tc-files');
+  el.innerHTML = '<div class="loading"><div class="spinner"></div><p>Fayllar yuklanmoqda...</p></div>';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (!r.success || !r.files || !r.files.length) {
+        el.innerHTML = '<div class="empty"><div class="empty-icon">📂</div><p>Fayllar topilmadi</p></div>';
+        return;
+      }
+      var html = '<div class="card">';
+      r.files.forEach(function(f) {
+        var ext = (f.name || '').split('.').pop().toLowerCase();
+        var icon = ext === 'pdf' ? '📄' : (ext==='doc'||ext==='docx') ? '📝' : (ext==='xls'||ext==='xlsx') ? '📊' : (ext==='ppt'||ext==='pptx') ? '📑' : '📎';
+        var iconClass = ext === 'pdf' ? 'pdf' : (ext==='doc'||ext==='docx') ? 'doc' : (ext==='xls'||ext==='xlsx'||ext==='ppt'||ext==='pptx') ? 'xls' : 'other';
+        html += '<div class="file-item" onclick="openFile(' + q(f.fileId) + ')">';
+        html += '<div class="file-icon ' + iconClass + '">' + icon + '</div>';
+        html += '<div class="file-meta">';
+        html += '<h4>' + esc(f.name || 'Fayl') + '</h4>';
+        html += '<p>' + esc(f.fullName || '') + (f.uploadDate ? ' · ' + esc(f.uploadDate) : '') + '</p>';
+        html += '</div><div class="arrow">›</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+      el.innerHTML = html;
+    })
+    .withFailureHandler(function(e) {
+      el.innerHTML = '<div class="empty"><p>Xato: ' + esc(e.message||e) + '</p></div>';
+    })
+    .getFilesByAdmin(login);
+}
+
+function openFile(fileId) {
+  if (!fileId) return;
+  window.open('https://drive.google.com/file/d/' + fileId + '/view', '_blank');
+}
+
+/* ── TESTS ── */
+function _loadTests(login) {
+  var el = document.getElementById('tc-tests');
+  el.innerHTML = '<div class="loading"><div class="spinner"></div><p>Testlar yuklanmoqda...</p></div>';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (!r.success || !r.testNames || !r.testNames.length) {
+        el.innerHTML = '<div class="empty"><div class="empty-icon">📝</div><p>Testlar topilmadi</p></div>';
+        return;
+      }
+      var html = '';
+      r.testNames.forEach(function(name) {
+        html += '<div class="test-item" onclick="openTestInfo(' + q(name) + ')">';
+        html += '<div class="test-icon">📝</div>';
+        html += '<div class="test-meta"><h4>' + esc(name) + '</h4><p>Bosing va testni boshlang</p></div>';
+        html += '<div class="arrow">›</div></div>';
+      });
+      el.innerHTML = html;
+    })
+    .withFailureHandler(function(e) {
+      el.innerHTML = '<div class="empty"><p>Xato: ' + esc(e.message||e) + '</p></div>';
+    })
+    .getTestNamesByAdmin(login);
+}
+
+/* ── OPEN TEST INFO ── */
+function openTestInfo(testName) {
+  S.testName = testName;
+  document.getElementById('info-test-name').textContent = '📝 ' + testName;
+  document.getElementById('info-q-count').textContent = 'Savollar soni aniqlanmoqda...';
+  showPage('info');
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      document.getElementById('info-q-count').textContent =
+        r.success ? ('📊 Jami ' + r.count + ' ta savol') : '❓ Savollar soni noma\'lum';
+    })
+    .getTestQuestionCount(S.admin, testName);
+}
+
+/* ══════════════════════════════════
+   START TEST FLOW
+══════════════════════════════════ */
+function startTestFlow() {
+  var name  = document.getElementById('inp-name').value.trim();
+  var group = document.getElementById('inp-group').value.trim();
+  if (!name)  { alert('❗ Iltimos, ismingizni kiriting!'); return; }
+  if (!group) { alert('❗ Iltimos, guruh raqamini kiriting!'); return; }
+
+  S.studentName  = name;
+  S.groupNumber  = group;
+  S.correct      = 0;
+  S.wrong        = 0;
+  S.qIndex       = 0;
+  S.questions    = [];
+
+  showPage('test');
+  document.getElementById('test-title-hdr').textContent = S.testName;
+  document.getElementById('test-body').innerHTML = '<div class="loading"><div class="spinner"></div><p>Savollar yuklanmoqda...</p></div>';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (!r.success || !r.questions || !r.questions.length) {
+        document.getElementById('test-body').innerHTML = '<div class="empty"><p>Savollar topilmadi!</p></div>';
+        return;
+      }
+      S.questions = shuffle(r.questions);
+      _updateLiveScore();
+
+      google.script.run
+        .withSuccessHandler(function() {
+          _startTimer();
+          _renderQuestion();
+        })
+        .startTest(S.admin, S.studentName, S.groupNumber, S.testName, S.questions.length);
+    })
+    .withFailureHandler(function(e) {
+      document.getElementById('test-body').innerHTML = '<div class="empty"><p>Xato: ' + esc(e.message||e) + '</p></div>';
+    })
+    .getTestByAdminAndName(S.admin, S.testName);
+}
+
+/* ── TIMER ── */
+function _startTimer() {
+  S.timerSec = 0;
+  clearInterval(S.timerInt);
+  S.timerInt = setInterval(function() {
+    S.timerSec++;
+    var m = Math.floor(S.timerSec / 60), s = S.timerSec % 60;
+    document.getElementById('test-timer').textContent =
+      (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }, 1000);
+}
+
+/* ── LIVE SCORE ── */
+function _updateLiveScore() {
+  document.getElementById('live-ok').textContent   = S.correct;
+  document.getElementById('live-err').textContent  = S.wrong;
+  var left = S.questions.length - S.qIndex;
+  document.getElementById('live-left').textContent = left > 0 ? left : 0;
+  var pct = S.questions.length > 0 ? (S.qIndex / S.questions.length) * 100 : 0;
+  document.getElementById('test-progress').style.width = pct + '%';
+}
+
+/* ── RENDER QUESTION ── */
+function _renderQuestion() {
+  if (S.qIndex >= S.questions.length) { _finishTest(); return; }
+  S.answered = false;
+  var q0 = S.questions[S.qIndex];
+  _updateLiveScore();
+
+  var opts = [
+    { l: 'A', t: q0.optA },
+    { l: 'B', t: q0.optB },
+    { l: 'C', t: q0.optC },
+    { l: 'D', t: q0.optD }
+  ];
+
+  var html = '<div class="q-header">';
+  html += '<div class="q-num">Savol ' + (S.qIndex+1) + ' / ' + S.questions.length + '</div>';
+  html += '<div class="q-text">' + esc(q0.question) + '</div>';
+  html += '</div>';
+
+  opts.forEach(function(o) {
+    if (!o.t) return;
+    html += '<button class="opt-btn" id="opt'+o.l+'" onclick="answer('+q(o.l)+','+q(q0.answer)+')">';
+    html += '<span class="opt-letter">'+o.l+'</span>' + esc(o.t);
+    html += '</button>';
+  });
+
+  document.getElementById('test-body').innerHTML = html;
+}
+
+/* ── ANSWER ── */
+function answer(chosen, correct) {
+  if (S.answered) return;
+  S.answered = true;
+
+  var ok = chosen === correct;
+  if (ok) S.correct++; else S.wrong++;
+
+  ['A','B','C','D'].forEach(function(l) {
+    var btn = document.getElementById('opt'+l);
+    if (!btn) return;
+    btn.classList.add('disabled');
+    if (l === correct) btn.classList.add('correct');
+    else if (l === chosen && !ok) btn.classList.add('wrong');
+  });
+
+  _updateLiveScore();
+
+  google.script.run.updateTestProgress(
+    S.admin, S.studentName, S.groupNumber,
+    S.testName, S.correct, S.wrong, S.questions.length
+  );
+
+  setTimeout(function() { S.qIndex++; _renderQuestion(); }, 1300);
+}
+
+/* ── FINISH TEST ── */
+function _finishTest() {
+  clearInterval(S.timerInt);
+  var total = S.questions.length;
+  var pct   = total > 0 ? Math.round((S.correct / total) * 100) : 0;
+  var grade = pct>=85?5:pct>=69?4:pct>=49?3:2;
+  var gtxt  = pct>=85?"A'lo":pct>=69?"Yaxshi":pct>=49?"Qoniqarli":"Qoniqarsiz";
+  var gcls  = 'rg-'+grade;
+  var tStr  = document.getElementById('test-timer').textContent;
+
+  var html = '';
+  html += '<div class="result-ring '+gcls+'">';
+  html += '<div class="rg-grade">'+grade+'</div>';
+  html += '<div class="rg-txt">'+gtxt+'</div>';
+  html += '</div>';
+  html += '<div class="result-pct">'+pct+'%</div>';
+  html += '<p style="color:var(--gray-400);font-size:13px;margin-bottom:12px">📝 '+esc(S.testName)+'</p>';
+  html += '<div class="stats-row">';
+  html += '<div class="stat s-ok"><strong>'+S.correct+'</strong><span>To\'g\'ri</span></div>';
+  html += '<div class="stat s-bad"><strong>'+S.wrong+'</strong><span>Xato</span></div>';
+  html += '<div class="stat"><strong>'+total+'</strong><span>Jami</span></div>';
+  html += '</div>';
+  html += '<p style="color:var(--gray-400);font-size:13px">⏱️ Vaqt: '+tStr+'</p>';
+
+  document.getElementById('result-body').innerHTML = html;
+  showPage('result');
+
+  google.script.run.saveTestResult(
+    S.admin, S.studentName, S.groupNumber,
+    S.correct, S.wrong, total, S.testName
+  );
+  google.script.run.finishTest(
+    S.admin, S.studentName, S.groupNumber, S.testName
+  );
+}
+
+/* ══════════════════════════════════
+   LEADERBOARD
+══════════════════════════════════ */
+function showLeaderboard() {
+  showPage('lb');
+  document.getElementById('lb-subtitle').textContent = S.testName + ' — ' + S.groupNumber + ' guruh';
+  document.getElementById('lb-body').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      var el = document.getElementById('lb-body');
+      if (!r.success || !r.results || !r.results.length) {
+        el.innerHTML = '<div class="empty"><p>Hali natijalar yo\'q</p></div>';
+        return;
+      }
+      var html = '';
+      r.results.forEach(function(item) {
+        var rc   = item.rank <= 3 ? 'r'+item.rank : '';
+        var med  = item.rank===1?'🥇':item.rank===2?'🥈':item.rank===3?'🥉':item.rank;
+        html += '<div class="lb-item '+rc+'">';
+        html += '<div class="lb-medal">'+med+'</div>';
+        html += '<div class="lb-name">'+esc(item.studentName)+'</div>';
+        html += '<div class="lb-score">'+item.correct+'/'+item.total+'</div>';
+        html += '<div class="lb-pct">'+item.percentage+'%</div>';
+        html += '</div>';
+      });
+      el.innerHTML = html;
+    })
+    .getClassResults(S.admin, S.testName, S.groupNumber);
+}
+
+/* ══════════════════════════════════
+   TYPING RACE
+══════════════════════════════════ */
+var T = {
+  text: '', started: false, startTime: null,
+  tInt: null, done: false
+};
+
+function _loadTyping() {
+  var el = document.getElementById('tc-typing');
+  el.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (!r.success) { el.innerHTML='<div class="empty"><p>Xato yuz berdi</p></div>'; return; }
+      T.text = r.text || '';
+      _renderTyping(el);
+    })
+    .getCurrentTrainingText(S.admin);
+}
+
+function _renderTyping(el) {
+  var chars = '';
+  for (var i = 0; i < T.text.length; i++) {
+    var ch = T.text[i] === ' ' ? '&nbsp;' : esc(T.text[i]);
+    chars += '<span class="tc" id="tc'+i+'">'+ch+'</span>';
+  }
+
+  el.innerHTML =
+    '<div class="card">' +
+    '<div class="sec-title">⌨️ Tezkor Yozish Mashqi</div>' +
+    '<div class="form-group"><label>📛 Ismingiz</label><input type="text" id="t-name" placeholder="Masalan: Sarvar Toshmatov"></div>' +
+    '<div class="typing-display" id="t-display">'+chars+'</div>' +
+    '<textarea id="t-area" rows="3" class="form-group" style="width:100%;padding:12px 16px;border:1.5px solid var(--blue);border-radius:10px;font-size:15px;outline:none;resize:none;font-family:Nunito,sans-serif" placeholder="Shu yerga yozing..." oninput="_onType()"></textarea>' +
+    '<div class="typing-timer-big" id="t-timer">00.000 s</div>' +
+    '<button class="btn btn-gray" onclick="_resetTyping()">🔄 Qayta boshlash</button>' +
+    '</div>' +
+    '<div class="card"><div class="sec-title">🏆 Eng tezlar</div><div id="t-lb"><div class="loading"><div class="spinner"></div></div></div></div>';
+
+  T.started = false; T.startTime = null; T.done = false;
+  _loadTypingLB();
+}
+
+function _onType() {
+  var area  = document.getElementById('t-area');
+  if (!area) return;
+  var typed = area.value;
+
+  if (!T.started && typed.length > 0) {
+    T.started = true; T.done = false;
+    T.startTime = Date.now();
+    T.tInt = setInterval(function() {
+      var el = document.getElementById('t-timer');
+      if (el) el.textContent = _fmtMs(Date.now() - T.startTime) + ' s';
+    }, 30);
+  }
+
+  for (var i = 0; i < T.text.length; i++) {
+    var sp = document.getElementById('tc'+i);
+    if (!sp) continue;
+    sp.className = 'tc';
+    if (i < typed.length) {
+      sp.classList.add(typed[i] === T.text[i] ? 't-ok' : 't-bad');
+    } else if (i === typed.length) {
+      sp.classList.add('t-cur');
+    }
+  }
+
+  if (!T.done && typed === T.text) {
+    T.done = true;
+    clearInterval(T.tInt);
+    var elapsed = Date.now() - T.startTime;
+    T.started = false;
+    var tEl = document.getElementById('t-timer');
+    if (tEl) tEl.textContent = _fmtMs(elapsed) + ' s';
+
+    var nm = (document.getElementById('t-name')||{}).value || '';
+    nm = nm.trim();
+    if (!nm) { alert('❗ Ismingizni kiriting!'); return; }
+
+    google.script.run
+      .withSuccessHandler(function() { _loadTypingLB(); })
+      .saveTypingResult(S.admin, nm, T.text, elapsed);
+
+    alert('🎉 Barakalla, ' + nm + '!\nVaqt: ' + _fmtMs(elapsed) + ' sekund');
+  }
+}
+
+function _resetTyping() {
+  clearInterval(T.tInt);
+  T.started = false; T.startTime = null; T.done = false;
+  var a = document.getElementById('t-area');
+  if (a) a.value = '';
+  var tm = document.getElementById('t-timer');
+  if (tm) tm.textContent = '00.000 s';
+  for (var i = 0; i < T.text.length; i++) {
+    var sp = document.getElementById('tc'+i);
+    if (sp) sp.className = 'tc';
+  }
+}
+
+function _loadTypingLB() {
+  google.script.run
+    .withSuccessHandler(function(r) {
+      var el = document.getElementById('t-lb');
+      if (!el) return;
+      if (!r.success || !r.records || !r.records.length) {
+        el.innerHTML = '<div class="empty"><p>Hali natija yo\'q</p></div>';
+        return;
+      }
+      var html = '';
+      r.records.slice(0,10).forEach(function(rc) {
+        var cls  = rc.rank<=3 ? 'r'+rc.rank : '';
+        var med  = rc.rank===1?'🥇':rc.rank===2?'🥈':rc.rank===3?'🥉':rc.rank;
+        html += '<div class="lb-item '+cls+'">';
+        html += '<div class="lb-medal">'+med+'</div>';
+        html += '<div class="lb-name">'+esc(rc.name)+'</div>';
+        if (rc.date) html += '<div class="lb-score" style="font-size:11px">'+esc(rc.date.substring(0,10))+'</div>';
+        html += '<div class="lb-pct">'+_fmtMs(rc.timeMs)+'s</div>';
+        html += '</div>';
+      });
+      el.innerHTML = html;
+    })
+    .getTypingLeaderboard(S.admin);
+}
+
+function _fmtMs(ms) {
+  var s = Math.floor(ms/1000);
+  var r = ms % 1000;
+  return s + '.' + (r<100?'0':'') + (r<10?'0':'') + r;
+}
+
+/* ══════════════════════════════════
+   UTILS
+══════════════════════════════════ */
+function esc(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+function q(str) {
+  return "'" + String(str||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'") + "'";
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+loadAdminList();
+</script>
+</body>
+</html>
